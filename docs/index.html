@@ -174,52 +174,6 @@
       background: var(--line);
     }
     .dots span.on { background: var(--green); }
-    .rail {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      width: min(880px, 100%);
-      margin: 0 auto;
-      padding: 12px 24px 32px;
-    }
-    .chip {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-height: 84px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--ink);
-      font: inherit;
-      text-align: left;
-      cursor: pointer;
-    }
-    .chip.ready { border-color: var(--green); }
-    .chip.on { background: transparent; color: var(--ink); border-color: var(--ink); }
-    .thumb {
-      width: 64px;
-      height: 64px;
-      flex: 0 0 auto;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      background: #ebe4d8;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-    .chip.on .thumb { color: var(--muted); background: #ebe4d8; }
-    .thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      cursor: pointer;
-    }
-    .chip-copy { display: grid; gap: 2px; }
-    .chip-id { font-size: 0.78rem; letter-spacing: 0.04em; }
-    .chip-phrase { font-size: 1.05rem; letter-spacing: 0.04em; }
-    .chip.on .chip-id, .chip.on .chip-phrase { color: var(--ink); }
   </style>
 </head>
 <body>
@@ -237,7 +191,7 @@
       </div>
       <div class="empty tone-green" id="empty" hidden>
         <p class="surface-phrase" id="surface-phrase">Match point</p>
-        <p class="empty-kicker" id="empty-kicker">Room 02 · on the shoe panel</p>
+        <p class="empty-kicker" id="empty-kicker"></p>
       </div>
     </figure>
     <div class="tones" id="tones">
@@ -246,26 +200,16 @@
       <button type="button" class="tone" data-tone="red"><span class="swatch red"></span>All red</button>
     </div>
   </div>
-  <nav class="rail" id="rail" aria-label="Thirty bag rooms in fifteen rows of two"></nav>
   <script>
     const PICTURE = "00-front.jpg";
     const shot = document.getElementById("shot");
     const photo = document.getElementById("photo");
     const mark = document.getElementById("mark");
     const empty = document.getElementById("empty");
-    const surfacePhrase = document.getElementById("surface-phrase");
-    const emptyKicker = document.getElementById("empty-kicker");
     const bagName = document.getElementById("bag-name");
-    const rail = document.getElementById("rail");
 
-    let bags = [];
-    let bagIndex = 0;
+    let bag = { phrase: "6–6" };
     let tone = "green";
-
-    function frameSrc(bag) {
-      if (bag.ready) return "colors/" + tone + "/" + PICTURE;
-      return "bags/" + bag.id + "/" + PICTURE;
-    }
 
     function applyTone() {
       document.querySelector(".stage").className = "stage tone-" + tone;
@@ -273,72 +217,24 @@
       document.querySelectorAll(".tone").forEach((button) => {
         button.classList.toggle("on", button.dataset.tone === tone);
       });
-      document.querySelectorAll(".thumb img").forEach((img) => {
-        img.src = "colors/" + tone + "/" + PICTURE;
-      });
     }
 
     function show() {
-      const bag = bags[bagIndex];
-      bagName.textContent = bag.phrase + "  ·  room " + bag.id;
+      bagName.textContent = "Tennis backpack";
       mark.textContent = bag.phrase;
       const letters = bag.phrase.length;
       mark.className = "mark" + (letters > 12 ? " long" : letters > 7 ? " mid" : "");
-      surfacePhrase.textContent = bag.phrase;
-      emptyKicker.textContent = "Room " + bag.id;
-      shot.className = "shot angle-0";
-      if (bag.ready) {
-        shot.hidden = false;
-        empty.hidden = true;
-        const src = frameSrc(bag);
-        if (photo.getAttribute("src") !== src) photo.src = src;
-        photo.alt = bag.phrase + " embroidered on the " + tone + " shell";
-      } else {
-        shot.hidden = true;
-        empty.hidden = false;
-      }
-      [...rail.children].forEach((chip, i) => {
-        chip.className = "chip" + (i === bagIndex ? " on" : "");
-        if (i === bagIndex) chip.setAttribute("aria-current", "true");
-        else chip.removeAttribute("aria-current");
-      });
-    }
-
-    function selectBag(index) {
-      bagIndex = Math.max(0, Math.min(bags.length - 1, index));
-      show();
+      shot.hidden = false;
+      empty.hidden = true;
+      const src = "colors/" + tone + "/" + PICTURE;
+      if (photo.getAttribute("src") !== src) photo.src = src;
+      photo.alt = bag.phrase + " embroidered on the " + tone + " shell";
     }
 
     fetch("catalog.json")
       .then((response) => response.json())
       .then((catalog) => {
-        bags = catalog.bags;
-        bags.forEach((bag, i) => {
-          const chip = document.createElement("button");
-          chip.type = "button";
-          chip.className = "chip";
-          chip.setAttribute("aria-label", bag.phrase + ", room " + bag.id);
-          const thumb = document.createElement("span");
-          thumb.className = "thumb";
-          if (bag.ready) {
-            const preview = document.createElement("img");
-            preview.alt = "";
-            preview.src = frameSrc(bag);
-            thumb.appendChild(preview);
-          }
-          const copy = document.createElement("span");
-          copy.className = "chip-copy";
-          const id = document.createElement("span");
-          id.className = "chip-id";
-          id.textContent = "Room " + bag.id;
-          const name = document.createElement("span");
-          name.className = "chip-phrase";
-          name.textContent = bag.phrase;
-          copy.append(id, name);
-          chip.append(thumb, copy);
-          chip.addEventListener("click", () => selectBag(i));
-          rail.appendChild(chip);
-        });
+        bag = catalog.bags[0];
         applyTone();
         show();
       });
@@ -348,7 +244,6 @@
       if (!button) return;
       tone = button.dataset.tone;
       applyTone();
-      if (!bags.length) return;
       show();
     });
   </script>
