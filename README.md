@@ -17,6 +17,8 @@ To fill a room, add these eight files under `docs/bags/NN/` and set `"ready": tr
 | `06-front-left.jpg` | Front left |
 | `07-above.jpg` | From above |
 
+The compartment drawing is on its own page: [two compartments](https://duncanlcy.github.io/novicell-tennis-backpack/compartments.html).
+
 ![Front face and side section, with the racket outside and shoes and clothes inside](design/elevations.svg)
 
 ## Why this shape
