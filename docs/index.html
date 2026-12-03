@@ -21,7 +21,7 @@
     body { font-family: Georgia, "Iowan Old Style", serif; }
     .stage {
       display: grid;
-      grid-template-rows: auto auto auto auto;
+      grid-template-rows: auto auto auto;
       gap: 8px;
       width: min(880px, 100%);
       margin: 0 auto;
@@ -36,7 +36,6 @@
       max-width: min(520px, 100%);
       width: min(420px, 100%);
       user-select: none;
-      cursor: ns-resize;
     }
     .shot { position: relative; display: grid; }
     .shot[hidden], .empty[hidden] { display: none; }
@@ -208,7 +207,6 @@
         <h1>Novicell</h1>
         <p class="bag-name" id="bag-name">Tennis backpack</p>
       </div>
-      <p class="angle" id="angle">Front</p>
     </header>
     <figure id="figure">
       <div class="shot angle-0" id="shot">
@@ -225,23 +223,10 @@
       <button type="button" class="tone" data-tone="blue"><span class="swatch blue"></span>All blue</button>
       <button type="button" class="tone" data-tone="red"><span class="swatch red"></span>All red</button>
     </div>
-    <footer>
-      <p class="hint">Slide up or down to turn this bag</p>
-      <div class="dots" id="dots"></div>
-    </footer>
   </div>
   <nav class="rail" id="rail" aria-label="Thirty bag rooms in fifteen rows of two"></nav>
   <script>
-    const ANGLES = [
-      ["00-front.jpg", "Front"],
-      ["01-front-right.jpg", "Front right"],
-      ["02-right.jpg", "Right side"],
-      ["03-back-right.jpg", "Back right"],
-      ["04-back.jpg", "Back"],
-      ["05-left.jpg", "Left side"],
-      ["06-front-left.jpg", "Front left"],
-      ["07-above.jpg", "From above"]
-    ];
+    const PICTURE = "00-front.jpg";
     const shot = document.getElementById("shot");
     const photo = document.getElementById("photo");
     const mark = document.getElementById("mark");
@@ -249,25 +234,15 @@
     const surfacePhrase = document.getElementById("surface-phrase");
     const emptyKicker = document.getElementById("empty-kicker");
     const bagName = document.getElementById("bag-name");
-    const angle = document.getElementById("angle");
-    const dots = document.getElementById("dots");
     const rail = document.getElementById("rail");
-    const figure = document.getElementById("figure");
 
     let bags = [];
     let bagIndex = 0;
-    let angleIndex = 0;
     let tone = "green";
 
-    ANGLES.forEach((_, i) => {
-      const dot = document.createElement("span");
-      if (i === 0) dot.className = "on";
-      dots.appendChild(dot);
-    });
-
-    function frameSrc(bag, index) {
-      if (bag.ready) return "colors/" + tone + "/" + ANGLES[index][0];
-      return "bags/" + bag.id + "/" + ANGLES[index][0];
+    function frameSrc(bag) {
+      if (bag.ready) return "colors/" + tone + "/" + PICTURE;
+      return "bags/" + bag.id + "/" + PICTURE;
     }
 
     function applyTone() {
@@ -276,39 +251,28 @@
         button.classList.toggle("on", button.dataset.tone === tone);
       });
       document.querySelectorAll(".thumb img").forEach((img) => {
-        img.src = "colors/" + tone + "/00-front.jpg";
-      });
-    }
-
-    function preload(bag) {
-      if (!bag.ready) return;
-      ANGLES.forEach((_, i) => {
-        const image = new Image();
-        image.src = frameSrc(bag, i);
+        img.src = "colors/" + tone + "/" + PICTURE;
       });
     }
 
     function show() {
       const bag = bags[bagIndex];
-      const view = ANGLES[angleIndex][1];
       bagName.textContent = bag.phrase + "  ·  room " + bag.id;
-      angle.textContent = view;
       mark.textContent = bag.phrase;
       mark.className = "mark" + (bag.phrase.length > 12 ? " long" : "");
       surfacePhrase.textContent = bag.phrase;
-      emptyKicker.textContent = "Room " + bag.id + " · on the shell";
-      shot.className = "shot angle-" + angleIndex;
+      emptyKicker.textContent = "Room " + bag.id;
+      shot.className = "shot angle-0";
       if (bag.ready) {
         shot.hidden = false;
         empty.hidden = true;
-        const src = frameSrc(bag, angleIndex);
+        const src = frameSrc(bag);
         if (photo.getAttribute("src") !== src) photo.src = src;
-        photo.alt = bag.phrase + " embroidered on the " + tone + " shell, " + view.toLowerCase();
+        photo.alt = bag.phrase + " embroidered on the " + tone + " shell";
       } else {
         shot.hidden = true;
         empty.hidden = false;
       }
-      [...dots.children].forEach((dot, i) => { dot.className = i === angleIndex ? "on" : ""; });
       [...rail.children].forEach((chip, i) => {
         chip.className = "chip" + (bags[i].ready ? " ready" : "") + (i === bagIndex ? " on" : "");
         if (i === bagIndex) chip.setAttribute("aria-current", "true");
@@ -318,14 +282,6 @@
 
     function selectBag(index) {
       bagIndex = Math.max(0, Math.min(bags.length - 1, index));
-      show();
-      preload(bags[bagIndex]);
-    }
-
-    function showAngle(index) {
-      const next = Math.max(0, Math.min(ANGLES.length - 1, index));
-      if (next === angleIndex) return;
-      angleIndex = next;
       show();
     }
 
@@ -343,7 +299,7 @@
           if (bag.ready) {
             const preview = document.createElement("img");
             preview.alt = "";
-            preview.src = frameSrc(bag, 0);
+            preview.src = frameSrc(bag);
             thumb.appendChild(preview);
           }
           const copy = document.createElement("span");
@@ -359,7 +315,6 @@
           chip.addEventListener("click", () => selectBag(i));
           rail.appendChild(chip);
         });
-        preload(bags[0]);
         applyTone();
         show();
       });
@@ -371,37 +326,7 @@
       applyTone();
       if (!bags.length) return;
       show();
-      preload(bags[bagIndex]);
     });
-
-    let wheelAccum = 0;
-    figure.addEventListener("wheel", (event) => {
-      event.preventDefault();
-      wheelAccum += event.deltaY;
-      if (Math.abs(wheelAccum) < 80) return;
-      const direction = wheelAccum > 0 ? 1 : -1;
-      wheelAccum = 0;
-      showAngle(angleIndex + direction);
-    }, { passive: false });
-
-    let dragStartY = 0;
-    let dragStartAngle = 0;
-    let dragging = false;
-    figure.addEventListener("pointerdown", (event) => {
-      if (event.target.closest("button")) return;
-      dragging = true;
-      dragStartY = event.clientY;
-      dragStartAngle = angleIndex;
-      figure.setPointerCapture(event.pointerId);
-    });
-    figure.addEventListener("pointermove", (event) => {
-      if (!dragging) return;
-      const delta = dragStartY - event.clientY;
-      showAngle(dragStartAngle + Math.round(delta / 70));
-    });
-    function endDrag() { dragging = false; }
-    figure.addEventListener("pointerup", endDrag);
-    figure.addEventListener("pointercancel", endDrag);
   </script>
 </body>
 </html>

@@ -1,14 +1,5 @@
 {
-  "angles": [
-    { "file": "00-front.jpg", "name": "Front" },
-    { "file": "01-front-right.jpg", "name": "Front right" },
-    { "file": "02-right.jpg", "name": "Right side" },
-    { "file": "03-back-right.jpg", "name": "Back right" },
-    { "file": "04-back.jpg", "name": "Back" },
-    { "file": "05-left.jpg", "name": "Left side" },
-    { "file": "06-front-left.jpg", "name": "Front left" },
-    { "file": "07-above.jpg", "name": "From above" }
-  ],
+  "picture": "00-front.jpg",
   "bags": [
     { "id": "01", "name": "Tennis backpack", "phrase": "6–6", "ready": true },
     { "id": "02", "name": "Tennis backpack", "phrase": "Match point", "ready": false },
