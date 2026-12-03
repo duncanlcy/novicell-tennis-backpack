@@ -11,10 +11,10 @@ OUT = ROOT / "docs" / "colors"
 TONES = {
     "green": (31, 77, 58),
     "blue": (28, 69, 120),
-    "red": (214, 112, 112),
+    "red": (206, 32, 41),
 }
-# Red sits lighter than the photographed shell so black stitching can show.
-SHELL_VALUE = {"red": 0.82}
+# A clear red, lighter than burgundy, so black stitching can show.
+SHELL_VALUE = {"red": 0.78}
 
 
 def hsv_to_rgb(h, s, v):
