@@ -1,5 +1,7 @@
 # Novicell Tennis Backpack
 
+This is to look for investors who are willing to invest in the production of these bags. Please contact +1 403-805-8536.
+
 A backpack with **two compartments**. The outer one, farthest from the wearer's back, holds **one adult tennis racket**. The inner one, against the back, holds **one pair of tennis shoes** and **a change of clothes**. It does not have a second racket slot or a ball pocket.
 
 The [product demo](https://duncanlcy.github.io/novicell-tennis-backpack/) holds **30 bag rooms** in **15 rows of two**. Every room uses the same front picture. The shell can be all green, all blue, or all red. Each room signs a different line of tennis across that picture, in the quick connected hand of a Pete Sampras autograph: 6–6, match point, ace, deuce, breadstick, bagel.

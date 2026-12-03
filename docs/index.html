@@ -21,7 +21,7 @@
     body { font-family: Georgia, "Iowan Old Style", serif; }
     .stage {
       display: grid;
-      grid-template-rows: auto auto auto;
+      grid-template-rows: auto auto auto auto;
       gap: 8px;
       width: min(880px, 100%);
       margin: 0 auto;
@@ -30,6 +30,8 @@
     header { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
     h1 { font-size: 1.35rem; font-weight: 600; margin: 0; }
     .bag-name { margin: 2px 0 0; color: var(--muted); }
+    .intro { margin: 4px 0 6px; max-width: 40rem; font-size: 1.05rem; line-height: 1.45; }
+    .intro a { color: inherit; }
     .angle { margin: 0; color: var(--muted); }
     figure { margin: 0; display: grid; place-items: center; min-height: 0; }
     .shot, .empty {
@@ -224,6 +226,7 @@
         <p class="bag-name" id="bag-name">Tennis backpack</p>
       </div>
     </header>
+    <p class="intro">This is to look for investors who are willing to invest in the production of these bags. Please contact <a href="tel:+14038058536">+1 403-805-8536</a>.</p>
     <figure id="figure">
       <div class="shot angle-0" id="shot">
         <img id="photo" alt="Novicell tennis backpack, front view" draggable="false" src="colors/green/00-front.jpg">
