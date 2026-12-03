@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Novicell Tennis Backpack</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
@@ -52,10 +55,10 @@
       transform: translateX(-50%) rotate(var(--mark-turn));
       margin: 0;
       text-align: center;
+      font-family: "Caveat", "Segoe Script", cursive;
       font-size: var(--mark-size);
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      line-height: 1.15;
+      letter-spacing: 0.01em;
+      line-height: 1;
       font-weight: 700;
       color: #efe6d4;
       pointer-events: none;
@@ -72,16 +75,16 @@
         drop-shadow(0.6px 1px 0 rgba(14, 24, 16, 0.55))
         drop-shadow(-0.4px -0.4px 0 rgba(255, 248, 236, 0.45));
     }
-    .mark.long { letter-spacing: 0.06em; font-size: calc(var(--mark-size) * 0.82); }
-    .shot { --mark-x: 50%; --mark-y: 46%; --mark-w: 42%; --mark-turn: 0deg; --mark-size: 1.15rem; }
-    .shot.angle-0 { --mark-y: 46%; --mark-w: 40%; }
-    .shot.angle-1 { --mark-x: 52%; --mark-y: 46%; --mark-w: 34%; --mark-turn: -6deg; }
-    .shot.angle-2 { --mark-y: 48%; --mark-w: 14%; --mark-size: 0.62rem; }
-    .shot.angle-3 { --mark-x: 56%; --mark-y: 48%; --mark-w: 24%; --mark-turn: -8deg; --mark-size: 0.82rem; }
-    .shot.angle-4 { --mark-y: 58%; --mark-w: 28%; }
-    .shot.angle-5 { --mark-y: 48%; --mark-w: 14%; --mark-size: 0.62rem; }
-    .shot.angle-6 { --mark-x: 48%; --mark-y: 46%; --mark-w: 34%; --mark-turn: 6deg; }
-    .shot.angle-7 { --mark-y: 44%; --mark-w: 36%; --mark-turn: -3deg; }
+    .mark.long { font-size: calc(var(--mark-size) * 0.78); }
+    .shot { --mark-x: 50%; --mark-y: 48%; --mark-w: 46%; --mark-turn: -6deg; --mark-size: 2.4rem; }
+    .shot.angle-0 { --mark-y: 48%; --mark-w: 42%; --mark-turn: -7deg; }
+    .shot.angle-1 { --mark-x: 52%; --mark-y: 48%; --mark-w: 36%; --mark-turn: -11deg; }
+    .shot.angle-2 { --mark-y: 52%; --mark-w: 13%; --mark-size: 0.78rem; --mark-turn: -4deg; }
+    .shot.angle-3 { --mark-x: 56%; --mark-y: 50%; --mark-w: 28%; --mark-turn: -12deg; --mark-size: 1.7rem; }
+    .shot.angle-4 { --mark-y: 58%; --mark-w: 32%; --mark-turn: -5deg; }
+    .shot.angle-5 { --mark-y: 52%; --mark-w: 13%; --mark-size: 0.78rem; --mark-turn: 4deg; }
+    .shot.angle-6 { --mark-x: 48%; --mark-y: 48%; --mark-w: 36%; --mark-turn: 4deg; }
+    .shot.angle-7 { --mark-y: 46%; --mark-w: 38%; --mark-turn: -8deg; }
     .empty {
       height: min(46vh, 460px);
       background: #e7e1d6;
@@ -94,11 +97,11 @@
     }
     .empty p { margin: 0; }
     .surface-phrase {
-      font-size: clamp(1.7rem, 5vw, 2.8rem);
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+      font-family: "Caveat", "Segoe Script", cursive;
+      font-size: clamp(2.6rem, 7vw, 4.2rem);
+      letter-spacing: 0.01em;
       font-weight: 700;
-      line-height: 1.15;
+      line-height: 1;
       color: #1f4d3a;
       background-image: repeating-linear-gradient(
         78deg,
