@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Novicell Tennis Backpack</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1c1915;
+      --muted: #5e584f;
+      --paper: #f4f1ea;
+      --green: #1f4d3a;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--paper); color: var(--ink); }
+    body { font-family: Georgia, "Iowan Old Style", serif; }
+    .stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      padding: 28px 24px 22px;
+    }
+    header { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+    h1 { font-size: 1.35rem; font-weight: 600; margin: 0; }
+    .angle { margin: 0; color: var(--muted); }
+    figure { margin: 0; display: grid; place-items: center; min-height: 0; }
+    img {
+      max-width: min(520px, 100%);
+      max-height: calc(100vh - 180px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+      cursor: ns-resize;
+    }
+    footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .hint { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .dots { display: flex; gap: 8px; }
+    .dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: #d9d3c8;
+    }
+    .dots span.on { background: var(--green); }
+    .scroll-space { height: 700vh; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <header>
+      <h1>Novicell</h1>
+      <p class="angle" id="angle">Front</p>
+    </header>
+    <figure>
+      <img id="bag" alt="Novicell tennis backpack, front view" draggable="false" src="angles/00-front.jpg">
+    </figure>
+    <footer>
+      <p class="hint">Slide up or down to turn the bag</p>
+      <div class="dots" id="dots"></div>
+    </footer>
+  </div>
+  <div class="scroll-space" aria-hidden="true"></div>
+  <script>
+    const frames = [
+      ["angles/00-front.jpg", "Front"],
+      ["angles/01-front-right.jpg", "Front right"],
+      ["angles/02-right.jpg", "Right side"],
+      ["angles/03-back-right.jpg", "Back right"],
+      ["angles/04-back.jpg", "Back"],
+      ["angles/05-left.jpg", "Left side"],
+      ["angles/06-front-left.jpg", "Front left"],
+      ["angles/07-above.jpg", "From above"]
+    ];
+    const bag = document.getElementById("bag");
+    const angle = document.getElementById("angle");
+    const dots = document.getElementById("dots");
+    frames.forEach((_, i) => {
+      const dot = document.createElement("span");
+      if (i === 0) dot.className = "on";
+      dots.appendChild(dot);
+    });
+    frames.forEach(([src]) => { const preload = new Image(); preload.src = src; });
+
+    let current = 0;
+    function show(index) {
+      const next = Math.max(0, Math.min(frames.length - 1, index));
+      if (next === current) return;
+      current = next;
+      bag.src = frames[next][0];
+      bag.alt = "Novicell tennis backpack, " + frames[next][1].toLowerCase();
+      angle.textContent = frames[next][1];
+      [...dots.children].forEach((dot, i) => dot.className = i === next ? "on" : "");
+    }
+
+    function indexFromScroll() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = max <= 0 ? 0 : window.scrollY / max;
+      return Math.round(progress * (frames.length - 1));
+    }
+
+    window.addEventListener("scroll", () => show(indexFromScroll()), { passive: true });
+
+    let dragStartY = 0;
+    let dragStartScroll = 0;
+    let dragging = false;
+    bag.addEventListener("pointerdown", (event) => {
+      dragging = true;
+      dragStartY = event.clientY;
+      dragStartScroll = window.scrollY;
+      bag.setPointerCapture(event.pointerId);
+    });
+    bag.addEventListener("pointermove", (event) => {
+      if (!dragging) return;
+      const span = document.documentElement.scrollHeight - window.innerHeight;
+      const delta = dragStartY - event.clientY;
+      const next = dragStartScroll + delta * (span / (window.innerHeight * 0.9));
+      window.scrollTo(0, Math.max(0, Math.min(span, next)));
+    });
+    function endDrag() { dragging = false; }
+    bag.addEventListener("pointerup", endDrag);
+    bag.addEventListener("pointercancel", endDrag);
+  </script>
+</body>
+</html>

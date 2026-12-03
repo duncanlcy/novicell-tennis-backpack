@@ -2,6 +2,8 @@
 
 A backpack sized for **one adult tennis racket** and **one pair of tennis shoes**. It does not have a second racket slot, a ball pocket, or a clothes compartment.
 
+Slide up and down through the bag in the [product demo](https://duncanlcy.github.io/novicell-tennis-backpack/).
+
 ![Front and side elevations](design/elevations.svg)
 
 ## Why this shape
