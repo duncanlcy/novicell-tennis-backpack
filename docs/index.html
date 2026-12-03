@@ -237,7 +237,7 @@
       </div>
       <div class="empty tone-green" id="empty" hidden>
         <p class="surface-phrase" id="surface-phrase">Match point</p>
-        <p class="empty-kicker" id="empty-kicker">Room 02 · on the shoe panel</p>
+        <p class="empty-kicker" id="empty-kicker"></p>
       </div>
     </figure>
     <div class="tones" id="tones">
@@ -280,12 +280,12 @@
 
     function show() {
       const bag = bags[bagIndex];
-      bagName.textContent = bag.phrase + "  ·  room " + bag.id;
+      bagName.textContent = bag.phrase;
       mark.textContent = bag.phrase;
       const letters = bag.phrase.length;
       mark.className = "mark" + (letters > 12 ? " long" : letters > 7 ? " mid" : "");
       surfacePhrase.textContent = bag.phrase;
-      emptyKicker.textContent = "Room " + bag.id;
+      emptyKicker.textContent = "";
       shot.className = "shot angle-0";
       if (bag.ready) {
         shot.hidden = false;
@@ -317,7 +317,7 @@
           const chip = document.createElement("button");
           chip.type = "button";
           chip.className = "chip";
-          chip.setAttribute("aria-label", bag.phrase + ", room " + bag.id);
+          chip.setAttribute("aria-label", bag.phrase);
           const thumb = document.createElement("span");
           thumb.className = "thumb";
           if (bag.ready) {
@@ -328,13 +328,10 @@
           }
           const copy = document.createElement("span");
           copy.className = "chip-copy";
-          const id = document.createElement("span");
-          id.className = "chip-id";
-          id.textContent = "Room " + bag.id;
           const name = document.createElement("span");
           name.className = "chip-phrase";
           name.textContent = bag.phrase;
-          copy.append(id, name);
+          copy.append(name);
           chip.append(thumb, copy);
           chip.addEventListener("click", () => selectBag(i));
           rail.appendChild(chip);
