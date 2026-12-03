@@ -4,7 +4,7 @@ This is to look for investors who are willing to invest in the production of the
 
 A backpack with **two compartments**. The outer one, farthest from the wearer's back, holds **one adult tennis racket**. The inner one, against the back, holds **one pair of tennis shoes** and **a change of clothes**. It does not have a second racket slot or a ball pocket.
 
-The [product demo](https://duncanlcy.github.io/novicell-tennis-backpack/) holds **30 bag rooms** in **15 rows of two**. Every room uses the same front picture. The shell can be all green, all blue, or all red. Each room signs a different line of tennis across that picture, in the quick connected hand of a Pete Sampras autograph: 6–6, match point, ace, deuce, breadstick, bagel.
+**Novicell** is the name of the whole series. The [product demo](https://duncanlcy.github.io/novicell-tennis-backpack/) is the series page: it plays through the **30 bags** on its own, with each signature writing itself onto the shell, and it lets you switch the colorway, step with the arrow keys, or pick any bag from the grid. Every bag uses the same front picture. The shell can be all green, all blue, or all red. Each room signs a different line of tennis across that picture, in the quick connected hand of a Pete Sampras autograph: 6–6, match point, ace, deuce, breadstick, bagel.
 
 The compartment drawing is on its own page: [two compartments](https://duncanlcy.github.io/novicell-tennis-backpack/compartments.html).
 

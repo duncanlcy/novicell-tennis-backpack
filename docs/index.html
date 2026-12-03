@@ -3,51 +3,148 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Novicell Tennis Backpack</title>
+  <title>Novicell · The Tennis Backpack Series</title>
+  <meta name="description" content="Novicell is a series of tennis backpacks, each signed with a line of tennis. We are looking for investors to fund production.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Mr+Dafoe&display=swap" rel="stylesheet">
   <style>
+    @property --tint {
+      syntax: "<color>";
+      inherits: true;
+      initial-value: rgba(31, 77, 58, 0);
+    }
     :root {
       color-scheme: light;
       --ink: #1c1915;
       --muted: #5e584f;
       --paper: #f4f1ea;
-      --green: #1f4d3a;
       --line: #d9d3c8;
+      --bag-h: clamp(300px, 46vh, 500px);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
     * { box-sizing: border-box; }
-    html, body { margin: 0; background: var(--paper); color: var(--ink); }
-    body { font-family: Georgia, "Iowan Old Style", serif; }
-    .stage {
-      display: grid;
-      grid-template-rows: auto auto auto auto;
-      gap: 8px;
+    html { background: var(--paper); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: Georgia, "Iowan Old Style", serif;
+      background: radial-gradient(1100px 620px at 50% -80px, var(--tint), transparent 72%), var(--paper);
+      transition: --tint 0.8s ease;
+    }
+
+    /* Colorways: stitch color, accent and page tint follow the bag. */
+    .tone-green {
+      --accent: #1f4d3a;
+      --tint: rgba(31, 77, 58, 0.16);
+      --thread-light: #8d5a34;
+      --thread: #6b3e22;
+      --thread-dark: #3f2412;
+      --thread-shadow: rgba(36, 18, 8, 0.6);
+      --thread-highlight: rgba(150, 96, 52, 0.35);
+    }
+    .tone-blue {
+      --accent: #1c4578;
+      --tint: rgba(28, 69, 120, 0.17);
+      --thread-light: #ffffff;
+      --thread: #f7f4ee;
+      --thread-dark: #d9d3c6;
+      --thread-shadow: rgba(6, 14, 36, 0.55);
+      --thread-highlight: rgba(255, 255, 255, 0.9);
+    }
+    .tone-red {
+      --accent: #c61e27;
+      --tint: rgba(198, 30, 39, 0.14);
+      --thread-light: #3a3a3a;
+      --thread: #141414;
+      --thread-dark: #000000;
+      --thread-shadow: rgba(0, 0, 0, 0.6);
+      --thread-highlight: rgba(255, 220, 210, 0.28);
+    }
+
+    .page {
       width: min(880px, 100%);
       margin: 0 auto;
-      padding: 22px 24px 8px;
+      padding: 28px 24px 8px;
+      display: grid;
+      gap: 14px;
     }
-    header { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
-    h1 { font-size: 1.35rem; font-weight: 600; margin: 0; }
-    .bag-name { margin: 2px 0 0; color: var(--muted); }
-    .intro { margin: 4px 0 6px; max-width: 40rem; font-size: 1.05rem; line-height: 1.45; }
-    .intro a { color: inherit; text-decoration: none; }
-    .angle { margin: 0; color: var(--muted); }
-    figure { margin: 0; display: grid; place-items: center; min-height: 0; }
-    .shot, .empty {
-      max-width: min(520px, 100%);
-      width: min(420px, 100%);
+
+    /* Brand */
+    .brand { display: grid; gap: 6px; }
+    .eyebrow {
+      margin: 0;
+      font-size: 0.78rem;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--muted);
+      animation: rise 0.8s var(--ease) both;
+    }
+    .wordmark {
+      margin: 0;
+      display: flex;
+      font-size: clamp(2.6rem, 11vw, 4.6rem);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      line-height: 1.05;
+    }
+    .wordmark span {
+      display: inline-block;
+      animation: rise 0.9s var(--ease) both;
+      animation-delay: calc(var(--i) * 70ms + 120ms);
+    }
+    .stitch {
+      display: block;
+      height: 3px;
+      width: 0;
+      margin-top: 4px;
+      background: repeating-linear-gradient(90deg, var(--accent) 0 10px, transparent 10px 16px);
+      transition: background 0.6s ease;
+      animation: sew 1.4s 0.6s var(--ease) forwards;
+    }
+    .intro {
+      margin: 10px 0 0;
+      max-width: 40rem;
+      font-size: 1.08rem;
+      line-height: 1.5;
+      animation: rise 0.9s 0.5s var(--ease) both;
+    }
+    .intro a { color: inherit; text-underline-offset: 3px; }
+
+    /* Showcase */
+    .showcase {
+      margin: 0;
+      display: grid;
+      justify-items: center;
+      gap: 12px;
+    }
+    .float { animation: float 4.6s ease-in-out infinite; }
+    .shot {
+      position: relative;
+      width: calc(var(--bag-h) * 0.75);
+      height: var(--bag-h);
+      overflow: hidden;
+      border-radius: 14px;
+      box-shadow: 0 30px 40px -28px rgba(20, 16, 10, 0.55);
+      transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform 0.35s var(--ease);
       user-select: none;
+      --mark-x: 50%;
+      --mark-y: 52%;
+      --mark-w: 80%;
+      --mark-turn: -8deg;
+      --mark-size: calc(var(--bag-h) * 0.14);
     }
-    .shot { position: relative; display: grid; overflow: hidden; }
-    .shot[hidden], .empty[hidden] { display: none; }
     #photo {
+      display: block;
       width: 100%;
-      height: auto;
-      max-height: min(46vh, 460px);
+      height: 100%;
       object-fit: contain;
       -webkit-user-drag: none;
+      transition: opacity 0.22s ease, transform 0.5s var(--ease);
     }
+    #photo.fading { opacity: 0; transform: scale(0.97); }
     .mark {
       position: absolute;
       left: var(--mark-x);
@@ -56,6 +153,7 @@
       transform: translateX(-50%) rotate(var(--mark-turn));
       margin: 0;
       text-align: center;
+      white-space: nowrap;
       font-family: "Mr Dafoe", "Segoe Script", cursive;
       font-size: var(--mark-size);
       letter-spacing: 0;
@@ -76,79 +174,69 @@
         drop-shadow(0.6px 1px 0 var(--thread-shadow))
         drop-shadow(-0.4px -0.4px 0 var(--thread-highlight));
     }
-    .tone-green {
-      --thread-light: #8d5a34;
-      --thread: #6b3e22;
-      --thread-dark: #3f2412;
-      --thread-shadow: rgba(36, 18, 8, 0.6);
-      --thread-highlight: rgba(150, 96, 52, 0.35);
-    }
-    .tone-blue {
-      --thread-light: #ffffff;
-      --thread: #f7f4ee;
-      --thread-dark: #d9d3c6;
-      --thread-shadow: rgba(6, 14, 36, 0.55);
-      --thread-highlight: rgba(255, 255, 255, 0.9);
-    }
-    .tone-red {
-      --thread-light: #3a3a3a;
-      --thread: #141414;
-      --thread-dark: #000000;
-      --thread-shadow: rgba(0, 0, 0, 0.6);
-      --thread-highlight: rgba(255, 220, 210, 0.28);
-    }
     .mark.mid { font-size: calc(var(--mark-size) * 0.48); }
     .mark.long { font-size: calc(var(--mark-size) * 0.4); }
-    .shot { --mark-x: 50%; --mark-y: 52%; --mark-w: 64%; --mark-turn: -8deg; --mark-size: 3.6rem; }
-    .shot.angle-0 { --mark-y: 52%; --mark-w: 64%; --mark-turn: -8deg; }
-    .shot.angle-1 { --mark-x: 52%; --mark-y: 48%; --mark-w: 36%; --mark-turn: -11deg; }
-    .shot.angle-2 .mark,
-    .shot.angle-3 .mark,
-    .shot.angle-4 .mark,
-    .shot.angle-5 .mark { visibility: hidden; }
-    .shot.angle-2 { --mark-y: 52%; --mark-w: 13%; --mark-size: 0.78rem; --mark-turn: -4deg; }
-    .shot.angle-3 { --mark-x: 56%; --mark-y: 50%; --mark-w: 28%; --mark-turn: -12deg; --mark-size: 1.7rem; }
-    .shot.angle-4 { --mark-y: 58%; --mark-w: 32%; --mark-turn: -5deg; }
-    .shot.angle-5 { --mark-y: 52%; --mark-w: 13%; --mark-size: 0.78rem; --mark-turn: 4deg; }
-    .shot.angle-6 { --mark-x: 48%; --mark-y: 48%; --mark-w: 36%; --mark-turn: 4deg; }
-    .shot.angle-7 { --mark-y: 46%; --mark-w: 38%; --mark-turn: -8deg; }
-    .empty {
-      height: min(46vh, 460px);
-      background: #1f4d3a;
-      display: grid;
-      align-content: center;
-      justify-items: center;
-      text-align: center;
-      padding: 28px 20px;
-      gap: 14px;
+    .mark.write { animation: write 1.3s 0.1s cubic-bezier(0.55, 0, 0.2, 1) both; }
+
+    .pager {
+      width: min(460px, 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .empty p { margin: 0; }
-    .surface-phrase {
-      font-family: "Mr Dafoe", "Segoe Script", cursive;
-      font-size: clamp(3.4rem, 9vw, 5.4rem);
-      letter-spacing: 0;
-      font-weight: 400;
+    .arrow {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 1.5rem;
       line-height: 1;
-      color: var(--thread);
-      background-image: repeating-linear-gradient(
-        78deg,
-        var(--thread-light) 0 1.4px,
-        var(--thread) 1.4px 2.2px,
-        var(--thread-dark) 2.2px 2.8px
-      );
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter:
-        drop-shadow(0.6px 1px 0 var(--thread-shadow))
-        drop-shadow(-0.4px -0.4px 0 var(--thread-highlight));
+      cursor: pointer;
+      transition: transform 0.25s var(--ease), border-color 0.2s, background 0.2s;
     }
-    .empty.tone-green { background: #1f4d3a; }
-    .empty.tone-blue { background: #1c4578; }
-    .empty.tone-red { background: #c61e27; }
-    .empty-kicker { letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.78rem; color: #e7e1d6; }
-    .tones { display: flex; justify-content: center; gap: 8px; }
-    .tone {
+    .arrow:hover { border-color: var(--ink); transform: scale(1.08); }
+    .arrow:active { transform: scale(0.94); }
+    .caption {
+      margin: 0;
+      flex: 1;
+      text-align: center;
+      font-size: 1.1rem;
+      color: var(--muted);
+    }
+    .caption b { color: var(--ink); font-weight: 600; letter-spacing: 0.08em; }
+    .caption .dot { margin: 0 6px; color: var(--accent); }
+    .caption #bag-name { color: var(--ink); display: inline-block; }
+    .caption #bag-name.swap { animation: rise 0.55s var(--ease) both; }
+
+    .progress {
+      width: min(460px, 100%);
+      height: 3px;
+      border-radius: 3px;
+      background: var(--line);
+      overflow: hidden;
+    }
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--accent);
+      transition: background 0.4s ease;
+    }
+    .progress span.run { animation: fill var(--interval, 3800ms) linear forwards; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .tones { display: flex; gap: 8px; }
+    .pill {
       display: flex;
       align-items: center;
       gap: 8px;
@@ -158,31 +246,27 @@
       font: inherit;
       font-size: 0.95rem;
       border-radius: 999px;
-      padding: 6px 12px 6px 8px;
+      padding: 6px 14px 6px 8px;
       cursor: pointer;
+      transition: transform 0.25s var(--ease), border-color 0.2s, background 0.3s;
     }
-    .tone.on { border-color: var(--ink); }
-    .swatch { width: 14px; height: 14px; border-radius: 99px; }
+    .pill:hover { transform: translateY(-2px); border-color: var(--muted); }
+    .pill.on { border-color: var(--ink); background: rgba(255, 255, 255, 0.45); }
+    .swatch { width: 14px; height: 14px; border-radius: 99px; transition: transform 0.3s var(--ease); }
+    .pill.on .swatch { transform: scale(1.25); }
     .swatch.green { background: #1f4d3a; }
     .swatch.blue { background: #1c4578; }
     .swatch.red { background: #c61e27; }
-    footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-    .hint { margin: 0; color: var(--muted); font-size: 0.95rem; }
-    .dots { display: flex; gap: 8px; }
-    .dots span {
-      width: 8px;
-      height: 8px;
-      border-radius: 99px;
-      background: var(--line);
-    }
-    .dots span.on { background: var(--green); }
+    .play { padding-left: 14px; }
+
+    /* The thirty bags */
     .rail {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
       width: min(880px, 100%);
       margin: 0 auto;
-      padding: 12px 24px 32px;
+      padding: 18px 24px 110px;
     }
     .chip {
       display: flex;
@@ -197,8 +281,21 @@
       font: inherit;
       text-align: left;
       cursor: pointer;
+      opacity: 0;
+      transform: translateY(18px);
+      transition:
+        opacity 0.6s var(--ease),
+        transform 0.6s var(--ease),
+        border-color 0.25s,
+        box-shadow 0.3s;
     }
-    .chip.on { border-color: var(--ink); }
+    .chip.in { opacity: 1; transform: none; }
+    .chip.in:hover {
+      transform: translateY(-3px);
+      border-color: var(--muted);
+      box-shadow: 0 14px 24px -18px rgba(20, 16, 10, 0.5);
+    }
+    .chip.on, .chip.on:hover { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
     .thumb {
       width: 72px;
       height: 96px;
@@ -213,123 +310,246 @@
       width: auto;
       max-width: 100%;
       object-fit: contain;
-      cursor: pointer;
+      transition: transform 0.5s var(--ease);
     }
+    .chip:hover .thumb img { transform: scale(1.08); }
     .chip-phrase { font-size: 1.05rem; }
+
+    /* Investor call to action */
+    .cta {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.98rem;
+      white-space: nowrap;
+      box-shadow: 0 16px 30px -14px rgba(20, 16, 10, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(24px);
+      transition: opacity 0.4s ease, transform 0.5s var(--ease), background 0.3s;
+    }
+    .cta.show { opacity: 1; pointer-events: auto; transform: translateX(-50%); }
+    .cta.show:hover { transform: translateX(-50%) translateY(-3px); background: var(--accent); }
+    .cta .pulse {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #7ee08a;
+      box-shadow: 0 0 0 0 rgba(126, 224, 138, 0.7);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes sew { to { width: min(260px, 60%); } }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    @keyframes write { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% -5% -20% 0); } }
+    @keyframes fill { from { width: 0; } to { width: 100%; } }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(126, 224, 138, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(126, 224, 138, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(126, 224, 138, 0); }
+    }
+
+    @media (max-width: 520px) {
+      .page { padding: 22px 16px 8px; }
+      .rail { padding: 14px 16px 110px; gap: 10px; }
+      .chip { padding: 8px 10px; gap: 10px; }
+      .chip-phrase { font-size: 0.95rem; }
+      .cta { font-size: 0.9rem; padding: 11px 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .chip { opacity: 1; transform: none; }
+      .stitch { width: min(260px, 60%); }
+    }
   </style>
 </head>
-<body>
-  <div class="stage tone-green">
-    <header>
-      <div>
-        <h1>Novicell</h1>
-        <p class="bag-name" id="bag-name">Tennis backpack</p>
-      </div>
+<body class="tone-green">
+  <div class="page">
+    <header class="brand">
+      <p class="eyebrow">The tennis backpack series</p>
+      <h1 class="wordmark" aria-label="Novicell">
+        <span aria-hidden="true" style="--i:0">N</span><span aria-hidden="true" style="--i:1">o</span><span aria-hidden="true" style="--i:2">v</span><span aria-hidden="true" style="--i:3">i</span><span aria-hidden="true" style="--i:4">c</span><span aria-hidden="true" style="--i:5">e</span><span aria-hidden="true" style="--i:6">l</span><span aria-hidden="true" style="--i:7">l</span>
+      </h1>
+      <span class="stitch" aria-hidden="true"></span>
+      <p class="intro">This is to look for investors who are willing to invest in the production of these bags. Please contact <a href="tel:+14038058536">+1 403-805-8536</a>.</p>
     </header>
-    <p class="intro">This is to look for investors who are willing to invest in the production of these bags. Please contact <a href="tel:+14038058536">+1 403-805-8536</a>.</p>
-    <figure id="figure">
-      <div class="shot angle-0" id="shot">
-        <img id="photo" alt="Novicell tennis backpack, front view" draggable="false" src="colors/green/00-front.jpg">
-        <p class="mark" id="mark">6–6</p>
+
+    <figure class="showcase" id="showcase">
+      <div class="float">
+        <div class="shot" id="shot">
+          <img id="photo" alt="Novicell tennis backpack, front view" draggable="false" src="colors/green/00-front.jpg">
+          <p class="mark" id="mark">6–6</p>
+        </div>
       </div>
-      <div class="empty tone-green" id="empty" hidden>
-        <p class="surface-phrase" id="surface-phrase">Match point</p>
-        <p class="empty-kicker" id="empty-kicker"></p>
+      <div class="pager">
+        <button type="button" class="arrow" id="prev" aria-label="Previous bag">&#8249;</button>
+        <p class="caption" aria-live="polite"><b>Novicell</b><span class="dot">&middot;</span><span id="bag-name">6–6</span></p>
+        <button type="button" class="arrow" id="next" aria-label="Next bag">&#8250;</button>
       </div>
+      <div class="progress" aria-hidden="true"><span id="bar"></span></div>
     </figure>
-    <div class="tones" id="tones">
-      <button type="button" class="tone on" data-tone="green"><span class="swatch green"></span>All green</button>
-      <button type="button" class="tone" data-tone="blue"><span class="swatch blue"></span>All blue</button>
-      <button type="button" class="tone" data-tone="red"><span class="swatch red"></span>All red</button>
+
+    <div class="controls">
+      <div class="tones" id="tones">
+        <button type="button" class="pill on" data-tone="green"><span class="swatch green"></span>All green</button>
+        <button type="button" class="pill" data-tone="blue"><span class="swatch blue"></span>All blue</button>
+        <button type="button" class="pill" data-tone="red"><span class="swatch red"></span>All red</button>
+      </div>
+      <button type="button" class="pill play" id="play" aria-pressed="true">Pause</button>
     </div>
   </div>
-  <nav class="rail" id="rail" aria-label="Thirty bag rooms in fifteen rows of two"></nav>
+
+  <nav class="rail" id="rail" aria-label="Thirty Novicell bags"></nav>
+
+  <a class="cta" href="tel:+14038058536"><span class="pulse"></span>Invest in Novicell &middot; +1 403-805-8536</a>
+
   <script>
     const PICTURE = "00-front.jpg";
+    const INTERVAL = 3800;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     const shot = document.getElementById("shot");
     const photo = document.getElementById("photo");
     const mark = document.getElementById("mark");
-    const empty = document.getElementById("empty");
-    const surfacePhrase = document.getElementById("surface-phrase");
-    const emptyKicker = document.getElementById("empty-kicker");
     const bagName = document.getElementById("bag-name");
+    const showcase = document.getElementById("showcase");
     const rail = document.getElementById("rail");
+    const bar = document.getElementById("bar");
+    const playButton = document.getElementById("play");
 
     let bags = [];
     let bagIndex = 0;
     let tone = "green";
+    let playing = !reduceMotion;
+    let timer = null;
 
-    function frameSrc(bag) {
-      if (bag.ready) return "colors/" + tone + "/" + PICTURE;
-      return "bags/" + bag.id + "/" + PICTURE;
+    document.documentElement.style.setProperty("--interval", INTERVAL + "ms");
+
+    function restart(element, className) {
+      element.classList.remove(className);
+      void element.offsetWidth;
+      element.classList.add(className);
+    }
+
+    function setPhoto(next) {
+      if (photo.getAttribute("src") === next) return;
+      const loader = new Image();
+      const done = () => { photo.src = next; photo.classList.remove("fading"); };
+      loader.onload = done;
+      loader.onerror = done;
+      photo.classList.add("fading");
+      loader.src = next;
     }
 
     function applyTone() {
-      document.querySelector(".stage").className = "stage tone-" + tone;
-      empty.className = "empty tone-" + tone;
-      document.querySelectorAll(".tone").forEach((button) => {
+      ["green", "blue", "red"].forEach((name) => document.body.classList.toggle("tone-" + name, name === tone));
+      document.querySelectorAll("#tones .pill").forEach((button) => {
         button.classList.toggle("on", button.dataset.tone === tone);
       });
-      document.querySelectorAll(".thumb img").forEach((img) => {
-        img.src = "colors/" + tone + "/" + PICTURE;
-      });
+      const src = "colors/" + tone + "/" + PICTURE;
+      document.querySelectorAll(".thumb img").forEach((img) => { img.src = src; });
+      setPhoto(src);
+    }
+
+    function schedule() {
+      clearTimeout(timer);
+      bar.classList.remove("run");
+      if (!playing || document.hidden || !bags.length) return;
+      void bar.offsetWidth;
+      bar.classList.add("run");
+      timer = setTimeout(() => selectBag(bagIndex + 1, false), INTERVAL);
     }
 
     function show() {
       const bag = bags[bagIndex];
       bagName.textContent = bag.phrase;
-      mark.textContent = bag.phrase;
+      restart(bagName, "swap");
       const letters = bag.phrase.length;
       mark.className = "mark" + (letters > 12 ? " long" : letters > 7 ? " mid" : "");
-      surfacePhrase.textContent = bag.phrase;
-      emptyKicker.textContent = "";
-      shot.className = "shot angle-0";
-      if (bag.ready) {
-        shot.hidden = false;
-        empty.hidden = true;
-        const src = frameSrc(bag);
-        if (photo.getAttribute("src") !== src) photo.src = src;
-        photo.alt = bag.phrase + " embroidered on the " + tone + " shell";
-      } else {
-        shot.hidden = true;
-        empty.hidden = false;
-      }
+      mark.textContent = bag.phrase;
+      if (!reduceMotion) restart(mark, "write");
+      photo.alt = bag.phrase + " signed on the " + tone + " Novicell backpack";
       [...rail.children].forEach((chip, i) => {
-        chip.className = "chip" + (i === bagIndex ? " on" : "");
+        chip.classList.toggle("on", i === bagIndex);
         if (i === bagIndex) chip.setAttribute("aria-current", "true");
         else chip.removeAttribute("aria-current");
       });
+      schedule();
     }
 
-    function selectBag(index) {
-      bagIndex = Math.max(0, Math.min(bags.length - 1, index));
+    function setPlaying(value) {
+      playing = value;
+      playButton.textContent = playing ? "Pause" : "Play";
+      playButton.setAttribute("aria-pressed", String(playing));
+      schedule();
+    }
+
+    function selectBag(index, byUser) {
+      if (!bags.length) return;
+      bagIndex = (index + bags.length) % bags.length;
+      if (byUser && playing) {
+        playing = false;
+        playButton.textContent = "Play";
+        playButton.setAttribute("aria-pressed", "false");
+      }
       show();
+    }
+
+    function bringBagIntoView() {
+      const box = showcase.getBoundingClientRect();
+      if (box.top < 0 || box.bottom > window.innerHeight) {
+        showcase.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+      }
     }
 
     fetch("catalog.json")
       .then((response) => response.json())
       .then((catalog) => {
         bags = catalog.bags;
+        const reveal = "IntersectionObserver" in window
+          ? new IntersectionObserver((entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add("in");
+                reveal.unobserve(entry.target);
+              });
+            }, { threshold: 0.15 })
+          : null;
         bags.forEach((bag, i) => {
           const chip = document.createElement("button");
           chip.type = "button";
           chip.className = "chip";
+          chip.style.transitionDelay = (i % 2) * 90 + "ms, " + (i % 2) * 90 + "ms, 0ms, 0ms";
           chip.setAttribute("aria-label", bag.phrase);
           const thumb = document.createElement("span");
           thumb.className = "thumb";
-          if (bag.ready) {
-            const preview = document.createElement("img");
-            preview.alt = "";
-            preview.src = frameSrc(bag);
-            thumb.appendChild(preview);
-          }
-          chip.append(thumb);
+          const preview = document.createElement("img");
+          preview.alt = "";
+          preview.loading = "lazy";
+          thumb.appendChild(preview);
           const name = document.createElement("span");
           name.className = "chip-phrase";
           name.textContent = bag.phrase;
-          chip.append(name);
-          chip.addEventListener("click", () => selectBag(i));
+          chip.append(thumb, name);
+          chip.addEventListener("click", () => {
+            selectBag(i, true);
+            bringBagIntoView();
+          });
           rail.appendChild(chip);
+          if (reveal) reveal.observe(chip);
+          else chip.classList.add("in");
         });
         applyTone();
         show();
@@ -340,9 +560,38 @@
       if (!button) return;
       tone = button.dataset.tone;
       applyTone();
-      if (!bags.length) return;
-      show();
     });
+
+    document.getElementById("prev").addEventListener("click", () => selectBag(bagIndex - 1, true));
+    document.getElementById("next").addEventListener("click", () => selectBag(bagIndex + 1, true));
+    playButton.addEventListener("click", () => setPlaying(!playing));
+    playButton.textContent = playing ? "Pause" : "Play";
+    playButton.setAttribute("aria-pressed", String(playing));
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") selectBag(bagIndex + 1, true);
+      if (event.key === "ArrowLeft") selectBag(bagIndex - 1, true);
+    });
+    document.addEventListener("visibilitychange", schedule);
+
+    const cta = document.querySelector(".cta");
+    function toggleCta() { cta.classList.toggle("show", window.scrollY > 360); }
+    window.addEventListener("scroll", toggleCta, { passive: true });
+    toggleCta();
+
+    if (!reduceMotion) {
+      showcase.addEventListener("pointermove", (event) => {
+        const box = shot.getBoundingClientRect();
+        const x = (event.clientX - box.left) / box.width - 0.5;
+        const y = (event.clientY - box.top) / box.height - 0.5;
+        shot.style.setProperty("--ry", Math.max(-1, Math.min(1, x * 2)) * 9 + "deg");
+        shot.style.setProperty("--rx", Math.max(-1, Math.min(1, y * 2)) * -7 + "deg");
+      });
+      showcase.addEventListener("pointerleave", () => {
+        shot.style.setProperty("--ry", "0deg");
+        shot.style.setProperty("--rx", "0deg");
+      });
+    }
   </script>
 </body>
 </html>
