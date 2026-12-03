@@ -174,7 +174,7 @@
       cursor: pointer;
     }
     .chip.ready { border-color: var(--green); }
-    .chip.on { background: var(--green); color: var(--paper); border-color: var(--green); }
+    .chip.on { background: #fff; color: var(--ink); border-color: var(--ink); }
     .thumb {
       width: 64px;
       height: 64px;
@@ -186,7 +186,7 @@
       color: var(--muted);
       font-size: 0.85rem;
     }
-    .chip.on .thumb { color: var(--paper); background: #17392b; }
+    .chip.on .thumb { color: var(--muted); background: #fff; }
     .thumb img {
       width: 100%;
       height: 100%;
@@ -196,7 +196,7 @@
     .chip-copy { display: grid; gap: 2px; }
     .chip-id { font-size: 0.78rem; letter-spacing: 0.04em; }
     .chip-phrase { font-size: 1.05rem; letter-spacing: 0.04em; }
-    .chip.on .chip-id, .chip.on .chip-phrase { color: var(--paper); }
+    .chip.on .chip-id, .chip.on .chip-phrase { color: var(--ink); }
   </style>
 </head>
 <body>
@@ -252,7 +252,6 @@
     const rail = document.getElementById("rail");
     const figure = document.getElementById("figure");
 
-    const TONE_COLOR = { green: "#1f4d3a", blue: "#1c4578", red: "#8d2f32" };
     let bags = [];
     let bagIndex = 0;
     let angleIndex = 0;
@@ -271,7 +270,6 @@
 
     function applyTone() {
       empty.className = "empty tone-" + tone;
-      document.documentElement.style.setProperty("--green", TONE_COLOR[tone]);
       document.querySelectorAll(".tone").forEach((button) => {
         button.classList.toggle("on", button.dataset.tone === tone);
       });
