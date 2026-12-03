@@ -59,20 +59,41 @@
       letter-spacing: 0.01em;
       line-height: 1;
       font-weight: 700;
-      color: #efe6d4;
+      color: var(--thread);
       pointer-events: none;
       background-image: repeating-linear-gradient(
         78deg,
-        #f7f1e6 0 1.4px,
-        #c3b18f 1.4px 2.2px,
-        #8d7a58 2.2px 2.8px
+        var(--thread-light) 0 1.4px,
+        var(--thread) 1.4px 2.2px,
+        var(--thread-dark) 2.2px 2.8px
       );
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
       filter:
-        drop-shadow(0.6px 1px 0 rgba(14, 24, 16, 0.55))
-        drop-shadow(-0.4px -0.4px 0 rgba(255, 248, 236, 0.45));
+        drop-shadow(0.6px 1px 0 var(--thread-shadow))
+        drop-shadow(-0.4px -0.4px 0 var(--thread-highlight));
+    }
+    .tone-green {
+      --thread-light: #d7b48a;
+      --thread: #8a5a32;
+      --thread-dark: #5c3317;
+      --thread-shadow: rgba(42, 22, 8, 0.55);
+      --thread-highlight: rgba(255, 236, 210, 0.4);
+    }
+    .tone-blue {
+      --thread-light: #ffffff;
+      --thread: #f7f4ee;
+      --thread-dark: #d9d3c6;
+      --thread-shadow: rgba(6, 14, 36, 0.55);
+      --thread-highlight: rgba(255, 255, 255, 0.9);
+    }
+    .tone-red {
+      --thread-light: #3a3a3a;
+      --thread: #141414;
+      --thread-dark: #000000;
+      --thread-shadow: rgba(0, 0, 0, 0.6);
+      --thread-highlight: rgba(255, 220, 210, 0.28);
     }
     .mark.long { font-size: calc(var(--mark-size) * 0.78); }
     .shot { --mark-x: 50%; --mark-y: 48%; --mark-w: 46%; --mark-turn: -6deg; --mark-size: 2.4rem; }
@@ -105,19 +126,19 @@
       letter-spacing: 0.01em;
       font-weight: 700;
       line-height: 1;
-      color: #efe6d4;
+      color: var(--thread);
       background-image: repeating-linear-gradient(
         78deg,
-        #f7f1e6 0 1.4px,
-        #c3b18f 1.4px 2.2px,
-        #8d7a58 2.2px 2.8px
+        var(--thread-light) 0 1.4px,
+        var(--thread) 1.4px 2.2px,
+        var(--thread-dark) 2.2px 2.8px
       );
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
       filter:
-        drop-shadow(0.6px 1px 0 rgba(14, 24, 16, 0.55))
-        drop-shadow(-0.4px -0.4px 0 rgba(255, 248, 236, 0.45));
+        drop-shadow(0.6px 1px 0 var(--thread-shadow))
+        drop-shadow(-0.4px -0.4px 0 var(--thread-highlight));
     }
     .empty.tone-green { background: #1f4d3a; }
     .empty.tone-blue { background: #1c4578; }
@@ -201,7 +222,7 @@
   </style>
 </head>
 <body>
-  <div class="stage">
+  <div class="stage tone-green">
     <header>
       <div>
         <h1>Novicell</h1>
@@ -246,6 +267,7 @@
     }
 
     function applyTone() {
+      document.querySelector(".stage").className = "stage tone-" + tone;
       empty.className = "empty tone-" + tone;
       document.querySelectorAll(".tone").forEach((button) => {
         button.classList.toggle("on", button.dataset.tone === tone);
