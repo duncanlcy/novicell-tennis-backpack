@@ -56,20 +56,19 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       line-height: 1.15;
-      color: #24382c;
-      mix-blend-mode: multiply;
+      color: #e7e1d6;
       pointer-events: none;
     }
     .mark.long { letter-spacing: 0.06em; font-size: calc(var(--mark-size) * 0.82); }
-    .shot { --mark-x: 50%; --mark-y: 14%; --mark-w: 42%; --mark-turn: 0deg; --mark-size: 1.05rem; }
-    .shot.angle-0 { --mark-y: 13%; --mark-w: 44%; }
-    .shot.angle-1 { --mark-x: 54%; --mark-y: 15%; --mark-w: 38%; --mark-turn: -7deg; }
-    .shot.angle-2 { --mark-y: 18%; --mark-w: 15%; --mark-size: 0.58rem; }
-    .shot.angle-3 { --mark-x: 58%; --mark-y: 16%; --mark-w: 26%; --mark-turn: -10deg; --mark-size: 0.78rem; }
-    .shot.angle-4 { --mark-y: 15%; --mark-w: 34%; }
-    .shot.angle-5 { --mark-y: 18%; --mark-w: 15%; --mark-size: 0.58rem; }
-    .shot.angle-6 { --mark-x: 46%; --mark-y: 15%; --mark-w: 38%; --mark-turn: 7deg; }
-    .shot.angle-7 { --mark-y: 11%; --mark-w: 40%; --mark-turn: -3deg; }
+    .shot { --mark-x: 50%; --mark-y: 46%; --mark-w: 42%; --mark-turn: 0deg; --mark-size: 1.15rem; }
+    .shot.angle-0 { --mark-y: 46%; --mark-w: 40%; }
+    .shot.angle-1 { --mark-x: 52%; --mark-y: 46%; --mark-w: 34%; --mark-turn: -6deg; }
+    .shot.angle-2 { --mark-y: 48%; --mark-w: 14%; --mark-size: 0.62rem; }
+    .shot.angle-3 { --mark-x: 56%; --mark-y: 48%; --mark-w: 24%; --mark-turn: -8deg; --mark-size: 0.82rem; }
+    .shot.angle-4 { --mark-y: 58%; --mark-w: 28%; }
+    .shot.angle-5 { --mark-y: 48%; --mark-w: 14%; --mark-size: 0.62rem; }
+    .shot.angle-6 { --mark-x: 48%; --mark-y: 46%; --mark-w: 34%; --mark-turn: 6deg; }
+    .shot.angle-7 { --mark-y: 44%; --mark-w: 36%; --mark-turn: -3deg; }
     .empty {
       height: min(46vh, 460px);
       background: #e7e1d6;
@@ -241,7 +240,7 @@
         empty.hidden = true;
         const src = frameSrc(bag, angleIndex);
         if (photo.getAttribute("src") !== src) photo.src = src;
-        photo.alt = bag.phrase + " printed on the shoe panel, " + view.toLowerCase();
+        photo.alt = bag.phrase + " printed on the green shell, " + view.toLowerCase();
       } else {
         shot.hidden = true;
         empty.hidden = false;
