@@ -11,8 +11,10 @@ OUT = ROOT / "docs" / "colors"
 TONES = {
     "green": (31, 77, 58),
     "blue": (28, 69, 120),
-    "red": (141, 47, 50),
+    "red": (214, 112, 112),
 }
+# Red sits lighter than the photographed shell so black stitching can show.
+SHELL_VALUE = {"red": 0.82}
 
 
 def hsv_to_rgb(h, s, v):
@@ -65,7 +67,7 @@ def border_fill(candidate):
     return filled
 
 
-def recolor(path, target):
+def recolor(path, target, shell_value=None):
     src = np.asarray(Image.open(path).convert("RGB")).astype(np.float32) / 255.0
     r, g, b = src[:, :, 0], src[:, :, 1], src[:, :, 2]
     warmth = r - b
@@ -83,6 +85,9 @@ def recolor(path, target):
     if panel.any():
         new_lum[panel] = shell_lum + (lum[panel] - panel_lum) * 0.4
     new_lum = np.clip(new_lum, 0.04, 0.9)
+    if shell_value is not None:
+        new_lum = shell_value + (new_lum - shell_lum) * 0.45
+        new_lum = np.clip(new_lum, 0.28, 0.94)
 
     th, ts, _ = rgb_to_hsv(np.array([[target]], dtype=np.float32) / 255.0)
     tinted = hsv_to_rgb(np.full_like(new_lum, th[0, 0]), np.full_like(new_lum, max(ts[0, 0], 0.45)), new_lum)
@@ -97,7 +102,7 @@ def main():
         (OUT / name).mkdir(parents=True, exist_ok=True)
     for path in files:
         for name, target in TONES.items():
-            image = recolor(path, target)
+            image = recolor(path, target, SHELL_VALUE.get(name))
             image.save(OUT / name / path.name, quality=90, optimize=True)
             print(name, path.name)
 
