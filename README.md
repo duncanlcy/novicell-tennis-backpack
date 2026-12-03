@@ -2,7 +2,7 @@
 
 A backpack sized for **one adult tennis racket** and **one pair of tennis shoes**. It does not have a second racket slot, a ball pocket, or a clothes compartment.
 
-The [product demo](https://duncanlcy.github.io/novicell-tennis-backpack/) holds **30 bag rooms** in **15 rows of two**. Open a room, then slide up or down on the picture to turn that bag through eight angles. Room 01 is this tennis backpack. Rooms 02–30 are empty.
+The [product demo](https://duncanlcy.github.io/novicell-tennis-backpack/) holds **30 bag rooms** in **15 rows of two**. Each room prints one line of tennis on the shoe panel, the kind of line a player recognizes: 6–6, match point, ace, deuce, breadstick, bagel. Open a room, then slide up or down on the picture to turn that bag through eight angles. Room 01 is photographed. Rooms 02–30 are waiting for their own pictures.
 
 To fill a room, add these eight files under `docs/bags/NN/` and set `"ready": true` for that bag in `docs/catalog.json`:
 

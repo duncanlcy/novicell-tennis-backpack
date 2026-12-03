@@ -29,32 +29,66 @@
     .bag-name { margin: 2px 0 0; color: var(--muted); }
     .angle { margin: 0; color: var(--muted); }
     figure { margin: 0; display: grid; place-items: center; min-height: 0; }
-    #photo, .empty {
+    .shot, .empty {
       max-width: min(520px, 100%);
       width: min(420px, 100%);
-      max-height: min(46vh, 460px);
       user-select: none;
       cursor: ns-resize;
     }
+    .shot { position: relative; display: grid; }
+    .shot[hidden], .empty[hidden] { display: none; }
     #photo {
+      width: 100%;
       height: auto;
+      max-height: min(46vh, 460px);
       object-fit: contain;
       -webkit-user-drag: none;
     }
-    img[hidden], .empty[hidden] { display: none; }
+    .mark {
+      position: absolute;
+      left: var(--mark-x);
+      bottom: var(--mark-y);
+      width: var(--mark-w);
+      transform: translateX(-50%) rotate(var(--mark-turn));
+      margin: 0;
+      text-align: center;
+      font-size: var(--mark-size);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      line-height: 1.15;
+      color: #24382c;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+    }
+    .mark.long { letter-spacing: 0.06em; font-size: calc(var(--mark-size) * 0.82); }
+    .shot { --mark-x: 50%; --mark-y: 14%; --mark-w: 42%; --mark-turn: 0deg; --mark-size: 1.05rem; }
+    .shot.angle-0 { --mark-y: 13%; --mark-w: 44%; }
+    .shot.angle-1 { --mark-x: 54%; --mark-y: 15%; --mark-w: 38%; --mark-turn: -7deg; }
+    .shot.angle-2 { --mark-y: 18%; --mark-w: 15%; --mark-size: 0.58rem; }
+    .shot.angle-3 { --mark-x: 58%; --mark-y: 16%; --mark-w: 26%; --mark-turn: -10deg; --mark-size: 0.78rem; }
+    .shot.angle-4 { --mark-y: 15%; --mark-w: 34%; }
+    .shot.angle-5 { --mark-y: 18%; --mark-w: 15%; --mark-size: 0.58rem; }
+    .shot.angle-6 { --mark-x: 46%; --mark-y: 15%; --mark-w: 38%; --mark-turn: 7deg; }
+    .shot.angle-7 { --mark-y: 11%; --mark-w: 40%; --mark-turn: -3deg; }
     .empty {
-      height: min(62vh, 520px);
-      background: #ebe4d8;
+      height: min(46vh, 460px);
+      background: #e7e1d6;
       display: grid;
       align-content: center;
       justify-items: center;
       text-align: center;
       padding: 28px 20px;
-      gap: 8px;
+      gap: 14px;
     }
     .empty p { margin: 0; }
+    .surface-phrase {
+      font-size: clamp(1.7rem, 5vw, 2.8rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #1f4d3a;
+      line-height: 1.15;
+    }
     .empty-kicker { letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.78rem; color: var(--muted); }
-    .file { font-family: Consolas, "Courier New", monospace; font-size: 0.85rem; color: var(--muted); }
     footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
     .hint { margin: 0; color: var(--muted); font-size: 0.95rem; }
     .dots { display: flex; gap: 8px; }
@@ -109,7 +143,8 @@
     }
     .chip-copy { display: grid; gap: 2px; }
     .chip-id { font-size: 0.78rem; letter-spacing: 0.04em; }
-    .chip.on .chip-id { color: #d7e4dc; }
+    .chip-phrase { font-size: 1.05rem; letter-spacing: 0.04em; }
+    .chip.on .chip-id, .chip.on .chip-phrase { color: var(--paper); }
   </style>
 </head>
 <body>
@@ -122,12 +157,13 @@
       <p class="angle" id="angle">Front</p>
     </header>
     <figure id="figure">
-      <img id="photo" alt="Novicell tennis backpack, front view" draggable="false" src="bags/01/00-front.jpg">
+      <div class="shot angle-0" id="shot">
+        <img id="photo" alt="Novicell tennis backpack, front view" draggable="false" src="bags/01/00-front.jpg">
+        <p class="mark" id="mark">6–6</p>
+      </div>
       <div class="empty" id="empty" hidden>
-        <p class="empty-kicker" id="empty-kicker">Room reserved</p>
-        <p id="empty-title">Bag 02</p>
-        <p>Eight angle photos fit in this room.</p>
-        <p class="file" id="expected">bags/02/00-front.jpg</p>
+        <p class="surface-phrase" id="surface-phrase">Match point</p>
+        <p class="empty-kicker" id="empty-kicker">Room 02 · on the shoe panel</p>
       </div>
     </figure>
     <footer>
@@ -147,10 +183,12 @@
       ["06-front-left.jpg", "Front left"],
       ["07-above.jpg", "From above"]
     ];
+    const shot = document.getElementById("shot");
     const photo = document.getElementById("photo");
+    const mark = document.getElementById("mark");
     const empty = document.getElementById("empty");
-    const emptyTitle = document.getElementById("empty-title");
-    const expected = document.getElementById("expected");
+    const surfacePhrase = document.getElementById("surface-phrase");
+    const emptyKicker = document.getElementById("empty-kicker");
     const bagName = document.getElementById("bag-name");
     const angle = document.getElementById("angle");
     const dots = document.getElementById("dots");
@@ -182,19 +220,22 @@
     function show() {
       const bag = bags[bagIndex];
       const view = ANGLES[angleIndex][1];
-      bagName.textContent = bag.name + "  ·  " + bag.id + " of " + String(bags.length).padStart(2, "0");
+      bagName.textContent = bag.phrase + "  ·  room " + bag.id;
       angle.textContent = view;
+      mark.textContent = bag.phrase;
+      mark.className = "mark" + (bag.phrase.length > 12 ? " long" : "");
+      surfacePhrase.textContent = bag.phrase;
+      emptyKicker.textContent = "Room " + bag.id + " · on the shoe panel";
+      shot.className = "shot angle-" + angleIndex;
       if (bag.ready) {
-        photo.hidden = false;
+        shot.hidden = false;
         empty.hidden = true;
         const src = frameSrc(bag, angleIndex);
         if (photo.getAttribute("src") !== src) photo.src = src;
-        photo.alt = bag.name + ", " + view.toLowerCase();
+        photo.alt = bag.phrase + " printed on the shoe panel, " + view.toLowerCase();
       } else {
-        photo.hidden = true;
+        shot.hidden = true;
         empty.hidden = false;
-        emptyTitle.textContent = bag.name;
-        expected.textContent = frameSrc(bag, angleIndex);
       }
       [...dots.children].forEach((dot, i) => { dot.className = i === angleIndex ? "on" : ""; });
       [...rail.children].forEach((chip, i) => {
@@ -225,7 +266,7 @@
           const chip = document.createElement("button");
           chip.type = "button";
           chip.className = "chip" + (bag.ready ? " ready" : "");
-          chip.setAttribute("aria-label", bag.name);
+          chip.setAttribute("aria-label", bag.phrase + ", room " + bag.id);
           const thumb = document.createElement("span");
           thumb.className = "thumb";
           if (bag.ready) {
@@ -233,8 +274,6 @@
             preview.alt = "";
             preview.src = frameSrc(bag, 0);
             thumb.appendChild(preview);
-          } else {
-            thumb.textContent = bag.id;
           }
           const copy = document.createElement("span");
           copy.className = "chip-copy";
@@ -242,7 +281,8 @@
           id.className = "chip-id";
           id.textContent = "Room " + bag.id;
           const name = document.createElement("span");
-          name.textContent = bag.name;
+          name.className = "chip-phrase";
+          name.textContent = bag.phrase;
           copy.append(id, name);
           chip.append(thumb, copy);
           chip.addEventListener("click", () => selectBag(i));
