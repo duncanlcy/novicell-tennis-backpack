@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 840" font-family="Georgia, serif">
+  <rect width="1040" height="840" fill="#f4f1ea"/>
+  <text x="40" y="48" font-size="28" fill="#1c1915">Novicell, two compartments</text>
+  <text x="40" y="76" font-size="15" fill="#5e584f">The far compartment holds one racket. The inner compartment holds shoes and clothes.</text>
+
+  <text x="150" y="124" font-size="16" fill="#1c1915">Front, the far face</text>
+  <g transform="translate(48,148)">
+    <path d="M40 20 h240 a24 24 0 0 1 24 24 v560 a24 24 0 0 1 -24 24 h-240 a24 24 0 0 1 -24 -24 v-560 a24 24 0 0 1 24 -24 z" fill="#1f4d3a"/>
+    <rect x="132" y="0" width="56" height="22" rx="8" fill="#16382b"/>
+    <path d="M20 430 h280" stroke="#c4a574" stroke-width="4"/>
+    <rect x="28" y="446" width="264" height="158" rx="16" fill="#e7e1d6"/>
+    <path d="M292 70 v470" stroke="#c4a574" stroke-width="3" stroke-dasharray="7 6"/>
+    <circle cx="292" cy="78" r="5" fill="#c4a574"/>
+    <text x="160" y="250" text-anchor="middle" font-size="18" fill="#f4f1ea">Outer compartment</text>
+    <text x="160" y="276" text-anchor="middle" font-size="14" fill="#d7efe4">one racket, head up</text>
+    <text x="160" y="530" text-anchor="middle" font-size="15" fill="#1c1915">deeper body</text>
+    <text x="160" y="552" text-anchor="middle" font-size="13" fill="#5e584f">shoes and clothes sit behind</text>
+    <text x="330" y="330" font-size="13" fill="#5e584f">780 mm tall</text>
+    <text x="160" y="640" text-anchor="middle" font-size="13" fill="#5e584f">360 mm wide</text>
+  </g>
+
+  <text x="690" y="124" font-size="16" fill="#1c1915">Side section</text>
+  <g transform="translate(500,150)">
+    <path d="M48 36 H106 Q120 36 120 50 V230 H175 V390 H250 V540 Q250 560 230 560 H48 Q28 560 28 540 V50 Q28 36 48 36 Z" fill="#1f4d3a"/>
+    <path d="M44 246 H132 V384 H206 V530 H44 Z" fill="#e7e1d6"/>
+    <path d="M86 56 H110 V236 H165 V396 H240 V530 H216 V406 H141 V246 H86 Z" fill="#d7efe4"/>
+    <path d="M44 384 H132" stroke="#c4a574" stroke-width="3"/>
+    <text x="88" y="320" text-anchor="middle" font-size="14" fill="#1c1915">Clothes</text>
+    <text x="120" y="470" text-anchor="middle" font-size="15" fill="#1c1915">Shoes</text>
+    <text x="98" y="150" text-anchor="middle" font-size="14" fill="#1c1915" transform="rotate(-90 98 150)">Racket</text>
+    <text x="0" y="300" font-size="13" fill="#5e584f" transform="rotate(-90 0 300)">Against the back</text>
+    <text x="262" y="80" font-size="13" fill="#5e584f">Far side</text>
+    <text x="262" y="150" font-size="13" fill="#5e584f">90 mm at the head</text>
+    <text x="262" y="330" font-size="13" fill="#5e584f">140 mm at the clothes</text>
+    <text x="262" y="500" font-size="13" fill="#5e584f">210 mm at the shoes</text>
+  </g>
+</svg>

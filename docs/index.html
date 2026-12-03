@@ -145,6 +145,12 @@
     .chip-id { font-size: 0.78rem; letter-spacing: 0.04em; }
     .chip-phrase { font-size: 1.05rem; letter-spacing: 0.04em; }
     .chip.on .chip-id, .chip.on .chip-phrase { color: var(--paper); }
+    .build {
+      width: min(880px, 100%);
+      margin: 8px auto 0;
+      padding: 0 24px;
+    }
+    .build img { width: 100%; height: auto; display: block; }
   </style>
 </head>
 <body>
@@ -171,6 +177,9 @@
       <div class="dots" id="dots"></div>
     </footer>
   </div>
+  <section class="build">
+    <img src="compartments.svg" alt="Side section of the backpack. The outer compartment holds the racket. The inner compartment holds shoes and clothes.">
+  </section>
   <nav class="rail" id="rail" aria-label="Thirty bag rooms in fifteen rows of two"></nav>
   <script>
     const ANGLES = [
