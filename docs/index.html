@@ -21,7 +21,7 @@
     body { font-family: Georgia, "Iowan Old Style", serif; }
     .stage {
       display: grid;
-      grid-template-rows: auto auto auto;
+      grid-template-rows: auto auto auto auto;
       gap: 8px;
       width: min(880px, 100%);
       margin: 0 auto;
@@ -87,7 +87,7 @@
     .shot.angle-7 { --mark-y: 46%; --mark-w: 38%; --mark-turn: -8deg; }
     .empty {
       height: min(46vh, 460px);
-      background: #e7e1d6;
+      background: #1f4d3a;
       display: grid;
       align-content: center;
       justify-items: center;
@@ -102,21 +102,43 @@
       letter-spacing: 0.01em;
       font-weight: 700;
       line-height: 1;
-      color: #1f4d3a;
+      color: #efe6d4;
       background-image: repeating-linear-gradient(
         78deg,
-        #2f6a4c 0 1.6px,
-        #1b4332 1.6px 2.6px,
-        #10281c 2.6px 3.2px
+        #f7f1e6 0 1.4px,
+        #c3b18f 1.4px 2.2px,
+        #8d7a58 2.2px 2.8px
       );
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
       filter:
-        drop-shadow(0.7px 1.1px 0 rgba(70, 54, 32, 0.35))
-        drop-shadow(-0.5px -0.4px 0 rgba(255, 250, 242, 0.7));
+        drop-shadow(0.6px 1px 0 rgba(14, 24, 16, 0.55))
+        drop-shadow(-0.4px -0.4px 0 rgba(255, 248, 236, 0.45));
     }
-    .empty-kicker { letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.78rem; color: var(--muted); }
+    .empty.tone-green { background: #1f4d3a; }
+    .empty.tone-blue { background: #1c4578; }
+    .empty.tone-red { background: #8d2f32; }
+    .empty-kicker { letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.78rem; color: #e7e1d6; }
+    .tones { display: flex; justify-content: center; gap: 8px; }
+    .tone {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 0.95rem;
+      border-radius: 999px;
+      padding: 6px 12px 6px 8px;
+      cursor: pointer;
+    }
+    .tone.on { border-color: var(--ink); }
+    .swatch { width: 14px; height: 14px; border-radius: 99px; }
+    .swatch.green { background: #1f4d3a; }
+    .swatch.blue { background: #1c4578; }
+    .swatch.red { background: #8d2f32; }
     footer { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
     .hint { margin: 0; color: var(--muted); font-size: 0.95rem; }
     .dots { display: flex; gap: 8px; }
@@ -186,14 +208,19 @@
     </header>
     <figure id="figure">
       <div class="shot angle-0" id="shot">
-        <img id="photo" alt="Novicell tennis backpack, front view" draggable="false" src="bags/01/00-front.jpg">
+        <img id="photo" alt="Novicell tennis backpack, front view" draggable="false" src="colors/green/00-front.jpg">
         <p class="mark" id="mark">6–6</p>
       </div>
-      <div class="empty" id="empty" hidden>
+      <div class="empty tone-green" id="empty" hidden>
         <p class="surface-phrase" id="surface-phrase">Match point</p>
         <p class="empty-kicker" id="empty-kicker">Room 02 · on the shoe panel</p>
       </div>
     </figure>
+    <div class="tones" id="tones">
+      <button type="button" class="tone on" data-tone="green"><span class="swatch green"></span>All green</button>
+      <button type="button" class="tone" data-tone="blue"><span class="swatch blue"></span>All blue</button>
+      <button type="button" class="tone" data-tone="red"><span class="swatch red"></span>All red</button>
+    </div>
     <footer>
       <p class="hint">Slide up or down to turn this bag</p>
       <div class="dots" id="dots"></div>
@@ -223,9 +250,11 @@
     const rail = document.getElementById("rail");
     const figure = document.getElementById("figure");
 
+    const TONE_COLOR = { green: "#1f4d3a", blue: "#1c4578", red: "#8d2f32" };
     let bags = [];
     let bagIndex = 0;
     let angleIndex = 0;
+    let tone = "green";
 
     ANGLES.forEach((_, i) => {
       const dot = document.createElement("span");
@@ -234,7 +263,19 @@
     });
 
     function frameSrc(bag, index) {
+      if (bag.ready) return "colors/" + tone + "/" + ANGLES[index][0];
       return "bags/" + bag.id + "/" + ANGLES[index][0];
+    }
+
+    function applyTone() {
+      empty.className = "empty tone-" + tone;
+      document.documentElement.style.setProperty("--green", TONE_COLOR[tone]);
+      document.querySelectorAll(".tone").forEach((button) => {
+        button.classList.toggle("on", button.dataset.tone === tone);
+      });
+      document.querySelectorAll(".thumb img").forEach((img) => {
+        img.src = "colors/" + tone + "/00-front.jpg";
+      });
     }
 
     function preload(bag) {
@@ -253,14 +294,14 @@
       mark.textContent = bag.phrase;
       mark.className = "mark" + (bag.phrase.length > 12 ? " long" : "");
       surfacePhrase.textContent = bag.phrase;
-      emptyKicker.textContent = "Room " + bag.id + " · on the shoe panel";
+      emptyKicker.textContent = "Room " + bag.id + " · on the shell";
       shot.className = "shot angle-" + angleIndex;
       if (bag.ready) {
         shot.hidden = false;
         empty.hidden = true;
         const src = frameSrc(bag, angleIndex);
         if (photo.getAttribute("src") !== src) photo.src = src;
-        photo.alt = bag.phrase + " printed on the green shell, " + view.toLowerCase();
+        photo.alt = bag.phrase + " embroidered on the " + tone + " shell, " + view.toLowerCase();
       } else {
         shot.hidden = true;
         empty.hidden = false;
@@ -317,8 +358,19 @@
           rail.appendChild(chip);
         });
         preload(bags[0]);
+        applyTone();
         show();
       });
+
+    document.getElementById("tones").addEventListener("click", (event) => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      tone = button.dataset.tone;
+      applyTone();
+      if (!bags.length) return;
+      show();
+      preload(bags[bagIndex]);
+    });
 
     let wheelAccum = 0;
     figure.addEventListener("wheel", (event) => {

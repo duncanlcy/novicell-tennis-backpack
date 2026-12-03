@@ -2,7 +2,7 @@
 
 A backpack with **two compartments**. The outer one, farthest from the wearer's back, holds **one adult tennis racket**. The inner one, against the back, holds **one pair of tennis shoes** and **a change of clothes**. It does not have a second racket slot or a ball pocket.
 
-The [product demo](https://duncanlcy.github.io/novicell-tennis-backpack/) holds **30 bag rooms** in **15 rows of two**. Room 01 prints **6–6** on the green shell. The other rooms show a line of tennis on the shoe panel, the kind of line a player recognizes: match point, ace, deuce, breadstick, bagel. Open a room, then slide up or down on the picture to turn that bag through eight angles. Room 01 is photographed. Rooms 02–30 are waiting for their own pictures.
+The [product demo](https://duncanlcy.github.io/novicell-tennis-backpack/) holds **30 bag rooms** in **15 rows of two**. Room 01 prints **6–6** on the shell. The shell can be all green, all blue, or all red. The other rooms show a line of tennis on the shoe panel, the kind of line a player recognizes: match point, ace, deuce, breadstick, bagel. Open a room, then slide up or down on the picture to turn that bag through eight angles. Room 01 is photographed. Rooms 02–30 are waiting for their own pictures.
 
 To fill a room, add these eight files under `docs/bags/NN/` and set `"ready": true` for that bag in `docs/catalog.json`:
 
