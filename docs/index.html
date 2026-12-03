@@ -6,7 +6,7 @@
   <title>Novicell Tennis Backpack</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Mr+Dafoe&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
@@ -37,7 +37,7 @@
       width: min(420px, 100%);
       user-select: none;
     }
-    .shot { position: relative; display: grid; }
+    .shot { position: relative; display: grid; overflow: hidden; }
     .shot[hidden], .empty[hidden] { display: none; }
     #photo {
       width: 100%;
@@ -54,11 +54,11 @@
       transform: translateX(-50%) rotate(var(--mark-turn));
       margin: 0;
       text-align: center;
-      font-family: "Caveat", "Segoe Script", cursive;
+      font-family: "Mr Dafoe", "Segoe Script", cursive;
       font-size: var(--mark-size);
-      letter-spacing: 0.01em;
-      line-height: 1;
-      font-weight: 700;
+      letter-spacing: 0;
+      line-height: 0.8;
+      font-weight: 400;
       color: var(--thread);
       pointer-events: none;
       background-image: repeating-linear-gradient(
@@ -95,9 +95,10 @@
       --thread-shadow: rgba(0, 0, 0, 0.6);
       --thread-highlight: rgba(255, 220, 210, 0.28);
     }
-    .mark.long { font-size: calc(var(--mark-size) * 0.78); }
-    .shot { --mark-x: 50%; --mark-y: 48%; --mark-w: 46%; --mark-turn: -6deg; --mark-size: 2.4rem; }
-    .shot.angle-0 { --mark-y: 48%; --mark-w: 42%; --mark-turn: -7deg; }
+    .mark.mid { font-size: calc(var(--mark-size) * 0.72); }
+    .mark.long { font-size: calc(var(--mark-size) * 0.56); }
+    .shot { --mark-x: 50%; --mark-y: 52%; --mark-w: 64%; --mark-turn: -8deg; --mark-size: 3.6rem; }
+    .shot.angle-0 { --mark-y: 52%; --mark-w: 64%; --mark-turn: -8deg; }
     .shot.angle-1 { --mark-x: 52%; --mark-y: 48%; --mark-w: 36%; --mark-turn: -11deg; }
     .shot.angle-2 .mark,
     .shot.angle-3 .mark,
@@ -121,10 +122,10 @@
     }
     .empty p { margin: 0; }
     .surface-phrase {
-      font-family: "Caveat", "Segoe Script", cursive;
-      font-size: clamp(2.6rem, 7vw, 4.2rem);
-      letter-spacing: 0.01em;
-      font-weight: 700;
+      font-family: "Mr Dafoe", "Segoe Script", cursive;
+      font-size: clamp(3.4rem, 9vw, 5.4rem);
+      letter-spacing: 0;
+      font-weight: 400;
       line-height: 1;
       color: var(--thread);
       background-image: repeating-linear-gradient(
@@ -281,7 +282,8 @@
       const bag = bags[bagIndex];
       bagName.textContent = bag.phrase + "  ·  room " + bag.id;
       mark.textContent = bag.phrase;
-      mark.className = "mark" + (bag.phrase.length > 12 ? " long" : "");
+      const letters = bag.phrase.length;
+      mark.className = "mark" + (letters > 12 ? " long" : letters > 7 ? " mid" : "");
       surfacePhrase.textContent = bag.phrase;
       emptyKicker.textContent = "Room " + bag.id;
       shot.className = "shot angle-0";
@@ -296,7 +298,7 @@
         empty.hidden = false;
       }
       [...rail.children].forEach((chip, i) => {
-        chip.className = "chip" + (bags[i].ready ? " ready" : "") + (i === bagIndex ? " on" : "");
+        chip.className = "chip" + (i === bagIndex ? " on" : "");
         if (i === bagIndex) chip.setAttribute("aria-current", "true");
         else chip.removeAttribute("aria-current");
       });
@@ -314,7 +316,7 @@
         bags.forEach((bag, i) => {
           const chip = document.createElement("button");
           chip.type = "button";
-          chip.className = "chip" + (bag.ready ? " ready" : "");
+          chip.className = "chip";
           chip.setAttribute("aria-label", bag.phrase + ", room " + bag.id);
           const thumb = document.createElement("span");
           thumb.className = "thumb";

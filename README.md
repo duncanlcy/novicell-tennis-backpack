@@ -2,9 +2,7 @@
 
 A backpack with **two compartments**. The outer one, farthest from the wearer's back, holds **one adult tennis racket**. The inner one, against the back, holds **one pair of tennis shoes** and **a change of clothes**. It does not have a second racket slot or a ball pocket.
 
-The [product demo](https://duncanlcy.github.io/novicell-tennis-backpack/) holds **30 bag rooms** in **15 rows of two**. Room 01 prints **6–6** on the shell. The shell can be all green, all blue, or all red. The other rooms show a line of tennis on the shoe panel, the kind of line a player recognizes: match point, ace, deuce, breadstick, bagel. Each room has one picture. Room 01 is photographed. Rooms 02–30 are waiting for their own picture.
-
-To fill a room, add `00-front.jpg` under `docs/bags/NN/` and set `"ready": true` for that bag in `docs/catalog.json`.
+The [product demo](https://duncanlcy.github.io/novicell-tennis-backpack/) holds **30 bag rooms** in **15 rows of two**. Every room uses the same front picture. The shell can be all green, all blue, or all red. Each room signs a different line of tennis across that picture, in the quick connected hand of a Pete Sampras autograph: 6–6, match point, ace, deuce, breadstick, bagel.
 
 The compartment drawing is on its own page: [two compartments](https://duncanlcy.github.io/novicell-tennis-backpack/compartments.html).
 
